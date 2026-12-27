@@ -1,2 +1,3 @@
-# longeo-air
-Longeo air purifier guide
+# Longeo
+
+https://cryptokao.github.io/longeo-air/
