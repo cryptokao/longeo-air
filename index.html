@@ -85,7 +85,7 @@ $('st').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset
 const HOL=['2026-12-31','2027-01-01'],DAY=864e5,wk=d=>d.getUTCDay()%6&&!HOL.includes(d.toISOString().slice(0,10)),nx=(d,n)=>{d=new Date(+d);while(n){d=new Date(+d+DAY);if(wk(d))n--}return d},dt=d=>d.toLocaleDateString('th-TH',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
 const ship=()=>{const n=new Date(Date.now()+7*36e5);let b=n;if(!wk(n)||n.getUTCHours()>=16)b=nx(n,1);return[dt(nx(b,1)),dt(nx(b,2)),dt(nx(b,3))]};
 // คำตอบ 3 ข้อ
-const A={a:0,rd:'',py:''};try{Object.assign(A,JSON.parse(localStorage.getItem('atm-plan')||'{}'))}catch{}
+const A={a:0,rd:'',py:''};try{Object.assign(A,JSON.parse(localStorage.getItem('atm-plan')||'{}'))}catch{}{const q=new URLSearchParams(location.search),a=+q.get('a'),r=q.get('rd');if(a>=8&&a<=60)A.a=Math.round(a);if(r=='1'||r=='0')A.rd=r}
 const keep=()=>{try{localStorage.setItem('atm-plan',JSON.stringify(A))}catch{}},ready=()=>A.a&&A.rd!==''&&(A.py||!promo()),rec=()=>A.a*12.5<=220?'mini':'sky';
 $('sz').innerHTML=[[12,'ห้องนอนเล็ก'],[17,'ห้องนอนใหญ่'],[26,'สตูดิโอ'],[35,'1 ห้องนอน'],[45,'ใหญ่กว่านั้น']].map(x=>`<label><input type="radio" id="z${x[0]}" name="sz" value="${x[0]}">${x[1]}<small>${x[0]} ตร.ม.</small></label>`).join('');
 const toStep=()=>{const i=done.indexOf(0);if(i>=0&&cur!=i){cur=i;steps()}(i>=0?$('s'+i):$('join')).scrollIntoView({behavior:calm?'auto':'smooth',block:'center'})};
