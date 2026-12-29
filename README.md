@@ -1,3 +1,1 @@
-# Longeo
-
-https://cryptokao.github.io/longeo-air/
+ย้ายไป https://longeolife.github.io/air/
